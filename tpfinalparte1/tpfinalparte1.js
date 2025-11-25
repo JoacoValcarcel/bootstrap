@@ -10,7 +10,7 @@ function preload() {
   fuente2 = loadFont("data/OpenSans-Italic.ttf");
   misTextos = loadStrings("data/dialogos.txt");
   soundFormats('mp3');
-  //musica = loadSound("data/musiquita.mp3");
+  musica = loadSound("data/musiquita.mp3");
 
   for (let i = 0; i < cantidad; i++) {
     imagenes[i] = loadImage("data/FT" + (i+1) + ".png");
@@ -39,7 +39,7 @@ function draw() {
     dibujarBotonFin();
   } else if (indiceActual == 24) {
     dibujarBotonReiniciar();
-    //musica.stop();
+    musica.stop();
   } else {
     dibujarBotonSiguiente();
   }
@@ -51,7 +51,8 @@ function mouseClicked() {
   let x3 = (width/2 - anchoBoton/2);
   let y2 = height - altoBoton - 60;
   if (indiceActual == 0 && mouseX > x3 && mouseX < x3 + anchoBoton && mouseY > y2 && mouseY < y2 + altoBoton) {
-    //musica.play();
+    musica.play();
   }
   logicaBoton();
 }
+
